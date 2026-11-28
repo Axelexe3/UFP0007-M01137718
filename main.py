@@ -81,6 +81,7 @@ while True:
   elif options == 3:
          print("The total power consumption is: ",Total)
   elif options == 4:
+      print("Exiting")
       break
   else:
     print("Enter a valid option")
