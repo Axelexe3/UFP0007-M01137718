@@ -6,8 +6,11 @@ def wattage_Range(wat):
     else:
         return "High power appliance"
 
+Total = 0
+
 def total_power(pwr):
-     total = total + pwr
+     global Total
+     Total = Total + pwr
 
 def menu():
     print("[1] Add appliance")
@@ -39,42 +42,45 @@ class Mid_power_appliences(Appliences):
 
 
 
-high_power_appliences={}
-mid_power_appliences={}
-low_power_appliences={}
+high_power_appliences=[]
+mid_power_appliences=[]
+low_power_appliences=[]
 
-names=[]
 
-menu()
-options = int(input("Choose an options: "))
+while True:
+  menu()
+  options = int(input("Choose an options: "))
+  if options == 1:
+         wat = int(input("Enter applience wattage"))
+         if wat<0:
+             print("Wattage is invalid")
+             continue
+         if wattage_Range(wat) == "Low power appliance":
+            applience_name = str(input("Enter applience name"))
+            applience = Low_power_appliences(applience_name,wat)
+            low_power_appliences.append(applience)
+            applience.consumption()
+         elif wattage_Range(wat) == "Mid power appliance":
+           applience_name = str(input("Enter applience name"))
+           applience = Mid_power_appliences(applience_name,wat)
+           mid_power_appliences.append(applience)
+           applience.consumption()
+         else:
+           applience_name = str(input("Enter applience name"))
+           applience = High_power_appliences(applience_name,wat)
+           high_power_appliences.append(applience)
+           applience.consumption()
 
-while options != 0:
-    if options == 1:
-        wat = int(input("Enter applience wattage"))
-        if wattage_Range(wat) == "Low power appliance":
-            names[0] = str(input("Enter applience name"))
-            names[0] = Low_power_appliences(names[0],wat)
-            low_power_appliences.add(names[0])
-        elif wattage_Range(wat) == "Mid power appliance":
-            names[0] = str(input("Enter applience name"))
-            names[0] = Mid_power_appliences(names[0],wat)
-            mid_power_appliences.add(names[0])
-        elif wattage_Range(wat) == "High power appliance":
-            names[0] = str(input("Enter applience name"))
-            names[0] = High_power_appliences(names[0],wat)
-            high_power_appliences.add(names[0])
-        else: print("Invalid wattage")
-    elif options == 2:
+  elif options == 2:
         for x in low_power_appliences:
-            print(x)
+         print(low_power_appliences(x))
         for x in mid_power_appliences:
-                    print(x)
+         print(mid_power_appliences(x))
         for x in high_power_appliences:
-                    print(x)
-        
-
-
-    
-
-
-
+         print(high_power_appliences(x))
+  elif options == 3:
+         print("The total power consumption is: ",Total)
+  elif options == 4:
+      break
+  else:
+    print("Enter a valid option")
