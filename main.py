@@ -1,10 +1,5 @@
-def wattage_Range(wat):
-    if wat < 400: 
-        return "Low power appliance"
-    elif wat >= 400 and wat < 1000:
-        return "Mid power appliance"
-    else:
-        return "High power appliance"
+from wattage_function import wattage_Range
+from Menu_funtion import menu
 
 Total = 0
 
@@ -23,7 +18,7 @@ class Appliences:
         self.name = name
         self.wattage = wattage
     def consumption(self):
-         x = float(input("How long has it been on in hours"))
+         x = float(input("How long has it been on in hours: "))
          pwr = self.wattage * x
          total_power(pwr)
          return pwr
@@ -51,22 +46,22 @@ while True:
   menu()
   options = int(input("Choose an options: "))
   if options == 1:
-         wat = int(input("Enter applience wattage"))
+         wat = int(input("Enter applience wattage: "))
          if wat<0:
              print("Wattage is invalid")
              continue
          if wattage_Range(wat) == "Low power appliance":
-            applience_name = str(input("Enter applience name"))
+            applience_name = str(input("Enter applience name: "))
             applience = Low_power_appliences(applience_name,wat)
             low_power_appliences.append(applience)
             applience.consumption()
          elif wattage_Range(wat) == "Mid power appliance":
-           applience_name = str(input("Enter applience name"))
+           applience_name = str(input("Enter applience name: "))
            applience = Mid_power_appliences(applience_name,wat)
            mid_power_appliences.append(applience)
            applience.consumption()
          else:
-           applience_name = str(input("Enter applience name"))
+           applience_name = str(input("Enter applience name: "))
            applience = High_power_appliences(applience_name,wat)
            high_power_appliences.append(applience)
            applience.consumption()
@@ -79,7 +74,7 @@ while True:
         for x in high_power_appliences:
          print(high_power_appliences(x))
   elif options == 3:
-         print("The total power consumption is: ",Total)
+         print("The total power consumption is: ",Total,"WH")
   elif options == 4:
       print("Exiting")
       break
