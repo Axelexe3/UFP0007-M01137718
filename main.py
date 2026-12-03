@@ -1,5 +1,12 @@
 from wattage_function import wattage_Range
 from Menu_funtion import menu
+from Save_function import save,load, search
+
+high_power_appliences=[]
+mid_power_appliences=[]
+low_power_appliences=[]
+
+
 
 Total = 0
 
@@ -22,6 +29,8 @@ class Appliences:
          pwr = self.wattage * x
          total_power(pwr)
          return pwr
+    def to_row(self):
+        return [self.name, self.wattage]
 
 class High_power_appliences(Appliences):
     def __init__(self, name, wattage):
@@ -35,11 +44,9 @@ class Mid_power_appliences(Appliences):
     def __init__(self, name, wattage):
         super().__init__(name, wattage)
 
-
-
-high_power_appliences=[]
-mid_power_appliences=[]
-low_power_appliences=[]
+low_power_appliences = load("low_power.csv", Low_power_appliences)
+mid_power_appliences = load("mid_power.csv", Mid_power_appliences)
+high_power_appliences = load("high_power.csv", High_power_appliences)
 
 
 while True:
@@ -55,28 +62,36 @@ while True:
             applience = Low_power_appliences(applience_name,wat)
             low_power_appliences.append(applience)
             applience.consumption()
+            
          elif wattage_Range(wat) == "Mid power appliance":
            applience_name = str(input("Enter applience name: "))
            applience = Mid_power_appliences(applience_name,wat)
            mid_power_appliences.append(applience)
            applience.consumption()
+           
          else:
            applience_name = str(input("Enter applience name: "))
            applience = High_power_appliences(applience_name,wat)
            high_power_appliences.append(applience)
            applience.consumption()
+           
 
   elif options == 2:
         for x in low_power_appliences:
-         print(low_power_appliences(x))
+         print(x.name, x.wattage)
         for x in mid_power_appliences:
-         print(mid_power_appliences(x))
+         print(x.name, x.wattage)
         for x in high_power_appliences:
-         print(high_power_appliences(x))
+         print(x.name, x.wattage)
   elif options == 3:
          print("The total power consumption is: ",Total,"WH")
   elif options == 4:
-      print("Exiting")
+        search(low_power_appliences,mid_power_appliences,high_power_appliences)
+  elif options == 5:
+      save(low_power_appliences,"low_power.csv")
+      save(mid_power_appliences,"mid_power.csv") 
+      save(high_power_appliences, "high_power.csv")
+      print("Saving and Exiting")
       break
   else:
     print("Enter a valid option")
