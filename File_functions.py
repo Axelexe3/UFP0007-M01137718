@@ -1,6 +1,6 @@
 def save(list,filename):
     import csv
-    with open(filename,"w", newline="") as f:
+    with open(filename,"w", newline="",encoding="utf-8") as f:
         writer = csv.writer(f)
         for t in list:
             writer.writerow(t.to_row())
@@ -20,6 +20,17 @@ def load(filename, cls):
                 wattage = int(row[1])
                 items.append(cls(name, wattage))
     return items
+
+def save_total(filename,total):
+    with open(filename,"w", newline="",encoding="utf-8") as f:
+        f.write(str(total))
+
+def load_total(filename):
+     with open(filename, "r",encoding="utf-8") as f:
+          content = f.read().strip()
+          if not content:
+               return 0.0
+          return float(content)
 
 def search(low_list, mid_list, high_list):
     query = input("Search applience  name:").strip().lower()

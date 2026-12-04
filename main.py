@@ -1,6 +1,6 @@
-from wattage_function import wattage_Range
+from wattage_function import wattage_Range,price_cal, hr_watts
 from Menu_funtion import menu
-from File_functions import save,load, search
+from File_functions import save,load, search,save_total,load_total
 
 high_power_appliences=[]
 mid_power_appliences=[]
@@ -8,7 +8,7 @@ low_power_appliences=[]
 
 
 
-Total = 0
+Total = load_total("total.csv")
 
 def total_power(pwr):
      global Total
@@ -69,8 +69,6 @@ while True:
            applience = High_power_appliences(applience_name,wat)
            high_power_appliences.append(applience)
            applience.consumption()
-           
-
   elif options == 2:
         for x in low_power_appliences:
          print(x.name, x.wattage)
@@ -79,13 +77,19 @@ while True:
         for x in high_power_appliences:
          print(x.name, x.wattage)
   elif options == 3:
-         print("The total power consumption is: ",Total,"WH")
+         print("The total power consumption is: ",Total/1000,"KWH")
+         print("With",hr_watts(low_power_appliences,mid_power_appliences,high_power_appliences),"KWH being used per day")
   elif options == 4:
         search(low_power_appliences,mid_power_appliences,high_power_appliences)
   elif options == 5:
+      cost = float(input("Enter cost in Rs per KWH: "))
+      print("Rs",price_cal(Total,cost)," in total")
+      print("Rs",hr_watts(low_power_appliences,mid_power_appliences,high_power_appliences)*cost," per day")
+  elif options == 6:
       save(low_power_appliences,"low_power.csv")
       save(mid_power_appliences,"mid_power.csv") 
       save(high_power_appliences, "high_power.csv")
+      save_total("total.csv",Total)
       print("Saving and Exiting")
       break
   else:
