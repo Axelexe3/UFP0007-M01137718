@@ -1,6 +1,7 @@
 from wattage_function import wattage_Range,price_cal, hr_watts
 from Menu_funtion import menu
 from File_functions import save,load, search,save_total,load_total
+import math
 
 high_power_appliences=[]
 mid_power_appliences=[]
@@ -82,9 +83,15 @@ while True:
   elif options == 4:
         search(low_power_appliences,mid_power_appliences,high_power_appliences)
   elif options == 5:
-      cost = float(input("Enter cost in Rs per KWH: "))
-      print("Rs",price_cal(Total,cost)," in total")
-      print("Rs",hr_watts(low_power_appliences,mid_power_appliences,high_power_appliences)*cost," per day")
+      try:
+         cost = float(input("Enter cost in Rs per KWH: "))
+         if not math.isfinite(cost) or cost <= 0:
+          print("Invalid input")
+         else:
+          print("Rs",(f"{price_cal(Total,cost):.2f}")," in total")
+          print("Rs",(f"{hr_watts(low_power_appliences,mid_power_appliences,high_power_appliences)*(cost):.2f}")," per day")
+      except ValueError:
+          print("Invalid input")
   elif options == 6:
       save(low_power_appliences,"low_power.csv")
       save(mid_power_appliences,"mid_power.csv") 
