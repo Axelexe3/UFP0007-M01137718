@@ -6,3 +6,13 @@ Home energy monitor that allows appliences to be input,keeps track of total and 
 How to run
 1.) Extract project.zip
 2.) Run main.py
+
+## Files
+
+- high_power.csv: Holds the names of high wattage appliences.
+- mid_power.csv: Holds the names of mid wattage appliences.
+- low_power.csv: Holds the names of low wattage appliences.
+- main.py: Where the main porject is executed also holds the used classes.
+- wattage_function.py: Holds the funtion wattage_Range().
+- Menu_funtion.py: Holds the funtion menu().
+- File_functions.py: holds all funtions used to do operations requiring csv files.
