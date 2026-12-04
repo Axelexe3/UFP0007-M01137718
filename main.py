@@ -14,11 +14,6 @@ def total_power(pwr):
      global Total
      Total = Total + pwr
 
-def menu():
-    print("[1] Add appliance")
-    print("[2] Show appliences")
-    print("[3] Power consumption")
-    print("[4] Exit")
 
 class Appliences:
     def __init__(self, name, wattage):
