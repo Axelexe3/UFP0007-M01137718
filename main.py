@@ -31,15 +31,21 @@ class Appliences:
 class High_power_appliences(Appliences):
     def __init__(self, name, wattage):
         super().__init__(name, wattage)
+    def to_row(self):
+        return super().to_row() + ["Low power"]
         
 class Low_power_appliences(Appliences):
     def __init__(self, name, wattage):
         super().__init__(name, wattage)
-
+    def to_row(self):
+            return super().to_row() + ["Mid power"]
+    
 class Mid_power_appliences(Appliences):
     def __init__(self, name, wattage):
         super().__init__(name, wattage)
-
+    def to_row(self):
+            return super().to_row() + ["High power"]
+    
 low_power_appliences = load("low_power.csv", Low_power_appliences)
 mid_power_appliences = load("mid_power.csv", Mid_power_appliences)
 high_power_appliences = load("high_power.csv", High_power_appliences)
