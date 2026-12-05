@@ -21,10 +21,18 @@ class Appliences:
         self.name = name
         self.wattage = wattage
     def consumption(self):
+     while True:
+      try:
          x = float(input("How long has it been on in hours: "))
+         if not math.isfinite(x) or x < 0:
+             print("Hours cannot be negative")
+             continue
          pwr = self.wattage * x
          total_power(pwr)
          return pwr
+      except ValueError:
+          print("Invalid input")
+
     def to_row(self):
         return [self.name, self.wattage]
 
@@ -38,13 +46,13 @@ class Low_power_appliences(Appliences):
     def __init__(self, name, wattage):
         super().__init__(name, wattage)
     def to_row(self):
-            return super().to_row() + ["Mid power"]
+            return super().to_row() + ["Low power"]
     
 class Mid_power_appliences(Appliences):
     def __init__(self, name, wattage):
         super().__init__(name, wattage)
     def to_row(self):
-            return super().to_row() + ["High power"]
+            return super().to_row() + ["Mid power"]
     
 low_power_appliences = load("low_power.csv", Low_power_appliences)
 mid_power_appliences = load("mid_power.csv", Mid_power_appliences)
@@ -55,23 +63,28 @@ while True:
   menu()
   options = int(input("Choose an options: "))
   if options == 1:
-         wat = int(input("Enter applience wattage: "))
-         if wat<0:
+        try: 
+          wat = int(input("Enter applience wattage: "))
+        except ValueError:
+         print("Invalid")
+         continue
+          
+        if wat<=0:
              print("Wattage is invalid")
              continue
-         if wattage_Range(wat) == "Low power appliance":
+        if wattage_Range(wat) == "Low power appliance":
             applience_name = str(input("Enter applience name: "))
             applience = Low_power_appliences(applience_name,wat)
             low_power_appliences.append(applience)
             applience.consumption()
             
-         elif wattage_Range(wat) == "Mid power appliance":
+        elif wattage_Range(wat) == "Mid power appliance":
            applience_name = str(input("Enter applience name: "))
            applience = Mid_power_appliences(applience_name,wat)
            mid_power_appliences.append(applience)
            applience.consumption()
            
-         else:
+        else:
            applience_name = str(input("Enter applience name: "))
            applience = High_power_appliences(applience_name,wat)
            high_power_appliences.append(applience)
