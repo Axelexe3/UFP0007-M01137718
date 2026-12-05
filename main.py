@@ -40,7 +40,7 @@ class High_power_appliences(Appliences):
     def __init__(self, name, wattage):
         super().__init__(name, wattage)
     def to_row(self):
-        return super().to_row() + ["Low power"]
+        return super().to_row() + ["High power"]
         
 class Low_power_appliences(Appliences):
     def __init__(self, name, wattage):
